@@ -1,16 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.example.gestioncanchas.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.gestioncanchas.HelloController"
+            prefWidth="950" prefHeight="560">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <top>
+        <VBox style="-fx-background-color: #1e3a5f; -fx-padding: 15;">
+            <Label text="Sistema de Gestión de Canchas - Complejo Fútbol"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="8" prefWidth="310" style="-fx-padding: 15; -fx-background-color: #f4f6f9;">
+            <Label text="Nueva Reserva" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="txtCodigo" promptText="Código Reserva (ej: RES-001)"/>
+            <TextField fx:id="txtRut" promptText="RUT Cliente (ej: 12.345.678-9)"/>
+            <TextField fx:id="txtNombre" promptText="Nombre Cliente"/>
+            <TextField fx:id="txtTelefono" promptText="Teléfono Cliente"/>
+            <TextField fx:id="txtHoras" promptText="Horas de arriendo (ej: 2)"/>
+
+            <Label text="Tipo de Cancha:"/>
+            <ComboBox fx:id="cmbTipoCancha" prefWidth="280" onAction="#onCambiarTipoCancha"/>
+
+            <!-- Opciones específicas Futbolito -->
+            <VBox fx:id="boxFutbolito" spacing="6">
+                <TextField fx:id="txtTipoPasto" promptText="Tipo de pasto (ej: Sintético)"/>
+                <CheckBox fx:id="chkIluminacion" text="Con iluminación (+ $5.000)"/>
+            </VBox>
+
+            <!-- Opciones específicas Baby Fútbol -->
+            <VBox fx:id="boxBaby" spacing="6" visible="false" managed="false">
+                <TextField fx:id="txtJugadores" promptText="Cantidad jugadores (ej: 10)"/>
+                <CheckBox fx:id="chkBalonPeto" text="Incluye balón y petos (+ $3.000)"/>
+            </VBox>
+
+            <Button text="Guardar Reserva" onAction="#onGuardarReserva"
+                    prefWidth="280" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Separator/>
+
+            <Label text="Editar / Eliminar Seleccionada" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <ComboBox fx:id="cmbEstado" prefWidth="280"/>
+            <HBox spacing="8">
+                <Button text="Actualizar" onAction="#onActualizarReserva" prefWidth="136"
+                        style="-fx-background-color: #0277bd; -fx-text-fill: white;"/>
+                <Button text="Eliminar" onAction="#onEliminarReserva" prefWidth="136"
+                        style="-fx-background-color: #c62828; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <Label text="Reservas Registradas" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <TableView fx:id="tablaReservas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="85"/>
+                    <TableColumn fx:id="colTipo" text="Tipo Cancha" prefWidth="105"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="135"/>
+                    <TableColumn fx:id="colHoras" text="Horas" prefWidth="55"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="165"/>
+                    <TableColumn fx:id="colTotal" text="Total ($)" prefWidth="80"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="85"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>
